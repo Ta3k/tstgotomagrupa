@@ -99,6 +99,16 @@ item82: 'Ready-made solutions that we tailor to your business'
 item83: 'Full IT360 support for your company. We select ready-made, proven solutions from our partners and complement them with integrations and custom-built applications tailored to the client’s needs.'
 item84: 'Trusted partners'
 item85: 'Together with our partners, we cover the IT areas that support your company.'
+# "How it works" diagram: Consulting and implementation + AI tiles (concept pages /en/concept-ai/ only for now).
+# Placeholder copy to be replaced. 86-89 desktop, 90-93 mobile (same as the other tiles).
+item86: 'Consulting and implementation'
+item87: 'Check options >'
+item88: 'AI'
+item89: 'Private AI, AI agents, automation and data analysis.'
+item90: 'Consulting and implementation'
+item91: 'Check options ›'
+item92: 'AI'
+item93: 'Private AI, AI agents, automation and data analysis.'
 
 
 solutions:
@@ -313,8 +323,60 @@ tooltips:
       cta:
         text: "Check"
         href: "/kontakt/"
+    # Doradztwo i wdrożenia + AI: na razie tylko strony koncepcji (/koncepcja-ai/), opisy to placeholdery.
+    # x/y dymka AI zależą od wariantu koncepcji, więc ustawia je szablon sekcji (tu są tylko domyślne).
+    - key: consulting
+      color: gold
+      placement: below # dymek pod przyciskiem (x/y nieużywane)
+      x: 90
+      y: 45
+      icon: "/images/icons/lightbulb.svg"
+      title: "Consulting and implementation"
+      description: "Needs analysis, solution selection and implementation management from strategy to go-live."
+      partners_label: "Area partners:"
+      partners:
+        - name: "eChallenge"
+          logo: "/images/partners/echallenge.webp"
+          logo_width: 400
+          logo_height: 71
+          alt: "eChallenge"
+          href: "https://echallenge.pl/"
+        - name: "GOTOMA GENERAL"
+          logo: "/images/partners/gotoma-general.png"
+          logo_width: 48
+          logo_height: 40
+          alt: "GOTOMA GENERAL"
+          href: "https://gotomageneral.com/en/"
+    - key: ai
+      color: ai
+      x: 300
+      y: 470
+      icon: "/images/icons/sparkles.svg"
+      title: "AI"
+      description: "Private AI, AI agents, automation and data analysis."
+      partners_label: "Area partners:"
+      partners:
+        - name: "GOTOMA GENERAL"
+          logo: "/images/partners/gotoma-general.png"
+          logo_width: 48
+          logo_height: 40
+          alt: "GOTOMA GENERAL"
+          href: "https://gotomageneral.com/en/"
+        - name: "GOTOMA S.H."
+          logo: "/images/partners/gotoma_black.svg"
+          logo_width: 169
+          logo_height: 80
+          alt: "GOTOMA S.H."
+          href: "https://www.gotoma.pl/en/"
+        - name: "Codarius"
+          logo: "/images/partners/codarius.svg"
+          logo_width: 119
+          logo_height: 30
+          alt: "Codarius"
+          href: "https://www.codarius.com/cennik"
     - key: finance
       color: magenta
+      placement: below # dymek pod przyciskiem (x/y nieużywane)
       x: 280
       y: 45
       icon: "/images/icons/hand-coins.png"
@@ -433,6 +495,12 @@ tooltips:
           logo_height: 80
           alt: "GOTOMA"
           href: "https://www.gotoma.pl/en/"
+        - name: "eChallenge"
+          logo: "/images/partners/echallenge.webp"
+          logo_width: 400
+          logo_height: 71
+          alt: "eChallenge"
+          href: "https://echallenge.pl/"
         - name: "so simple"
           logo: "/images/partners/sosimplefuture.webp"
           logo_width: 400

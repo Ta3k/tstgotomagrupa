@@ -1,0 +1,223 @@
+/* =========================================================
+   Koncepcja kafelków „Doradztwo i wdrożenia” + „AI” w diagramie „Jak to działa?”
+   (strony /koncepcja-ai/a|b|c/ i /en/concept-ai/a|b|c/, atrybut data-diagram-concept na sekcji).
+   Na stronie głównej nic z tego nie działa (brak atrybutu, kafelki się nie renderują).
+   Kolory AI: a = cyjan, b = złoty, c = gradient „AI” (cyjan → fiolet → róż), d = czerwony jak Cyberbezpieczeństwo.
+   ========================================================= */
+$dc-cyan: #22d3ee;
+$dc-violet: #8b5cf6;
+$dc-pink: #ec4899;
+
+.stats-how-it-works[data-diagram-concept] {
+
+  /* ---------- nagłówek: Doradztwo i wdrożenia + Finansowanie ---------- */
+  .scheme-header-box {
+    gap: 18px;
+    padding-right: 16px;
+  }
+
+  .scheme-header-box__title {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 15px;
+  }
+
+  .scheme-header-box__actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .scheme-finance {
+    min-width: 0;
+    padding: 0 18px;
+  }
+
+  // dłuższa etykieta łamie się na dwie linie, wysokość przycisku zostaje
+  .scheme-finance--consulting strong {
+    max-width: 124px;
+  }
+
+  .scheme-finance--consulting small {
+    margin-top: 6px;
+  }
+
+  /* ---------- kafelek AI (desktop) ---------- */
+  .scheme-node--ai {
+    z-index: 3;
+  }
+
+  .scheme-node--ai-cyan {
+    border-color: rgba($dc-cyan, .5);
+    box-shadow:
+      0 0 0 1px rgba($dc-cyan, .16) inset,
+      0 0 20px rgba($dc-cyan, .2);
+
+    &:hover,
+    &:focus-visible {
+      border-color: rgba($dc-cyan, .9);
+      box-shadow:
+        0 0 0 1px rgba($dc-cyan, .4) inset,
+        0 0 30px rgba($dc-cyan, .45);
+    }
+  }
+
+  // wariant D: te same wartości co Cyberbezpieczeństwo (.scheme-node--security-accent / .scheme-mobile-node--cyber)
+  .scheme-node--ai-red {
+    border-color: rgba(255, 160, 160, .45);
+    box-shadow:
+      0 0 0 1px rgba(255, 160, 160, .15) inset,
+      0 0 18px rgba(255, 160, 160, .12);
+  }
+
+  .scheme-mobile-node--ai-red {
+    border-color: rgba(255, 56, 60, .42);
+    box-shadow:
+      0 0 0 1px rgba(255, 56, 60, .12),
+      0 0 18px rgba(255, 56, 60, .24);
+  }
+
+  .scheme-node--ai-gold {
+    border-color: rgba($gold-400, .6);
+    background: linear-gradient(180deg, rgba($gold-600, .16), rgba(5, 4, 3, .96));
+    box-shadow:
+      0 0 0 1px rgba($gold-400, .16) inset,
+      0 0 22px rgba($gold-400, .22);
+
+    &:hover,
+    &:focus-visible {
+      border-color: $gold-100;
+      box-shadow:
+        0 0 0 1px rgba($gold-400, .35),
+        0 0 30px rgba($gold-400, .45);
+    }
+  }
+
+  // obramowanie gradientowe: tło padding-box + gradient border-box
+  .scheme-node--ai-spectrum,
+  .scheme-mobile-node--ai-spectrum {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(#040406, #040406) padding-box,
+      linear-gradient(120deg, $dc-cyan, $dc-violet 50%, $dc-pink) border-box;
+    box-shadow:
+      -8px 0 22px -6px rgba($dc-cyan, .35),
+      8px 0 22px -6px rgba($dc-pink, .35);
+  }
+
+  .scheme-node--ai-spectrum {
+    &:hover,
+    &:focus-visible {
+      background:
+        linear-gradient(#06060a, #06060a) padding-box,
+        linear-gradient(120deg, $dc-cyan, $dc-violet 50%, $dc-pink) border-box;
+      box-shadow:
+        -10px 0 30px -6px rgba($dc-cyan, .55),
+        10px 0 30px -6px rgba($dc-pink, .55);
+    }
+  }
+
+  // wariant C: niski kafelek w prawym górnym rogu ramki
+  .scheme-node--compact {
+    gap: 5px;
+    padding: 10px 16px;
+
+    .scheme-node__text {
+      font-size: 12px;
+    }
+  }
+
+  .scheme-line--gold {
+    stroke: $gold-400;
+    filter: drop-shadow(0 0 7px rgba($gold-400, .9));
+  }
+
+  /* ---------- dymki ---------- */
+  .scheme-tooltip--ai::before {
+    box-shadow: 0 0 40px rgba($dc-cyan, .35);
+  }
+
+  .scheme-tooltip--gold::before {
+    box-shadow: 0 0 40px rgba($gold-400, .4);
+  }
+
+  /* ---------- mobile: nagłówek z dwoma przyciskami ---------- */
+  .scheme-mobile-bar__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .scheme-mobile-bar__actions .scheme-mobile-finance {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 5px;
+    min-height: 56px;
+    padding: 9px 10px;
+  }
+
+  .scheme-mobile-bar__actions .scheme-mobile-finance__left {
+    align-items: flex-start;
+  }
+
+  /* ---------- mobile: kafelek AI ---------- */
+  .scheme-mobile-node--ai-cyan {
+    border-color: rgba($dc-cyan, .5);
+    box-shadow:
+      0 0 0 1px rgba($dc-cyan, .14),
+      0 0 18px rgba($dc-cyan, .28);
+  }
+
+  .scheme-mobile-node--ai-gold {
+    border-color: rgba($gold-400, .6);
+    background: linear-gradient(180deg, rgba($gold-600, .16), rgba(5, 4, 3, .96));
+    box-shadow:
+      0 0 0 1px rgba($gold-400, .14),
+      0 0 18px rgba($gold-400, .26);
+  }
+
+  .scheme-mobile .scheme-mobile-node--ai .scheme-mobile-node__icon {
+    flex-basis: 15px;
+    width: 15px;
+    height: 15px;
+
+    img {
+      width: 15px;
+      height: 15px;
+    }
+  }
+
+  .scheme-mobile-line--gold {
+    stroke: $gold-400;
+    filter: drop-shadow(0 0 5px rgba($gold-400, .85));
+  }
+
+  .scheme-mobile-tooltip--ai::before {
+    box-shadow: 0 0 40px rgba($dc-cyan, .35);
+  }
+}
+
+/* ikona AI w kolorze wariantu (ikony SVG są białe) */
+.stats-how-it-works[data-diagram-concept="a"] {
+  .scheme-node--ai .scheme-node__icon img,
+  .scheme-mobile-node--ai .scheme-mobile-node__icon img {
+    filter: brightness(0) saturate(100%) invert(77%) sepia(54%) saturate(2234%) hue-rotate(148deg) brightness(97%) contrast(92%);
+  }
+}
+
+// D: dymek AI bez cyjanowej poświaty (ikona zostaje biała jak u Cyberbezpieczeństwa)
+.stats-how-it-works[data-diagram-concept="d"] {
+  .scheme-tooltip--ai::before,
+  .scheme-mobile-tooltip--ai::before {
+    box-shadow: 0 0 40px rgba(255, 56, 60, .3);
+  }
+}
+
+.stats-how-it-works[data-diagram-concept="b"] {
+  .scheme-node--ai .scheme-node__icon img,
+  .scheme-mobile-node--ai .scheme-mobile-node__icon img {
+    filter: sepia(1) saturate(4) hue-rotate(-12deg) brightness(1.08);
+  }
+}

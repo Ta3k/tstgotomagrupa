@@ -1,0 +1,39 @@
+{% comment %}
+  Pasek przełączania wariantów koncepcji „Doradztwo i wdrożenia” + „AI” (tylko strony /koncepcja-ai/ i /en/concept-ai/,
+  do usunięcia razem z nimi po wyborze wariantu).
+{% endcomment %}
+{% assign ca_pl = page.lang == "pl" %}
+{% if ca_pl %}{% assign ca_base = "/koncepcja-ai/" %}{% assign ca_anchor = "#jak-to-dziala" %}{% assign ca_other = "#how-it-works" %}{% else %}{% assign ca_base = "/en/concept-ai/" %}{% assign ca_anchor = "#how-it-works" %}{% assign ca_other = "#jak-to-dziala" %}{% endif %}
+<nav class="ca-bar" aria-label="{% if ca_pl %}Warianty koncepcji{% else %}Concept variants{% endif %}">
+  <span class="ca-bar__tag">{% if ca_pl %}Koncepcja AI{% else %}AI concept{% endif %}</span>
+  <a href="{{ ca_base }}a/{{ ca_anchor }}"{% if page.diagram_concept == "a" %} aria-current="page"{% endif %}>
+    <b>A</b><span>{% if ca_pl %}Lustro Cyber{% else %}Mirror{% endif %}</span><i class="ca-dot ca-dot--cyan"></i>
+  </a>
+  <a href="{{ ca_base }}b/{{ ca_anchor }}"{% if page.diagram_concept == "b" %} aria-current="page"{% endif %}>
+    <b>B</b><span>{% if ca_pl %}Połączone{% else %}Connected{% endif %}</span><i class="ca-dot ca-dot--gold"></i>
+  </a>
+  <a href="{{ ca_base }}c/{{ ca_anchor }}"{% if page.diagram_concept == "c" %} aria-current="page"{% endif %}>
+    <b>C</b><span>{% if ca_pl %}Na górze{% else %}On top{% endif %}</span><i class="ca-dot ca-dot--spectrum"></i>
+  </a>
+  <a href="{{ ca_base }}d/{{ ca_anchor }}"{% if page.diagram_concept == "d" %} aria-current="page"{% endif %}>
+    <b>D</b><span>{% if ca_pl %}Lustro czerwone{% else %}Mirror red{% endif %}</span><i class="ca-dot ca-dot--red"></i>
+  </a>
+  <a class="ca-bar__lang" href="{{ page.translation_url }}{{ ca_other }}">{% if ca_pl %}EN{% else %}PL{% endif %}</a>
+</nav>
+<style>
+  .ca-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;align-items:center;gap:2px;max-width:calc(100vw - 16px);padding:5px;border-radius:999px;background:rgba(12,10,6,.86);border:1px solid rgba(228,173,80,.3);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:600 12px/1 Poppins,system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap}
+  .ca-bar a{display:inline-flex;align-items:center;gap:6px;color:#d9c79f;text-decoration:none;padding:8px 11px;border-radius:999px}
+  .ca-bar a b{font-weight:800}
+  .ca-bar a[aria-current]{background:#e4ad50;color:#120c02}
+  .ca-bar__tag{color:#8c7b58;padding:0 8px;text-transform:uppercase;font-size:10px;letter-spacing:.08em}
+  .ca-bar__lang{border-left:1px solid rgba(228,173,80,.25);border-radius:0 999px 999px 0 !important;margin-left:2px}
+  .ca-dot{width:8px;height:8px;border-radius:50%}
+  .ca-dot--cyan{background:#22d3ee;box-shadow:0 0 6px #22d3ee}
+  .ca-dot--gold{background:#e4ad50;box-shadow:0 0 6px #e4ad50}
+  .ca-dot--red{background:#ff383c;box-shadow:0 0 6px #ff383c}
+  .ca-dot--spectrum{background:linear-gradient(120deg,#22d3ee,#8b5cf6,#ec4899);box-shadow:0 0 6px #8b5cf6}
+  @media (max-width:640px){.ca-bar__tag{display:none}.ca-bar a{padding:8px 8px;gap:4px;font-size:11px}}
+  @media (max-width:460px){.ca-bar a span{display:none}.ca-bar a{padding:8px 12px}}
+  /* otwarty arkusz dymka na telefonie: pasek nie może go zasłaniać */
+  body.scheme-mobile-tooltip-open .ca-bar{display:none}
+</style>
