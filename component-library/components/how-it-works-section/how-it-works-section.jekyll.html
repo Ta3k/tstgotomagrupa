@@ -1,6 +1,31 @@
 <!-- begin how it works -->
 {% if include.show_how_it_works != false %}
-<section id="{% if page.lang == 'pl' %}jak-to-dziala{% else %}how-it-works{% endif %}" class="stats-how-it-works scheme-gold">
+{% comment %}
+  Koncepcja kafelków „Doradztwo i wdrożenia” + „AI” (strony /koncepcja-ai/a|b|c/, front matter diagram_concept).
+  Bez diagram_concept sekcja renderuje się jak dotąd (kafelki i ich dymki są pomijane).
+  Warianty różnią się położeniem i kolorem kafelka AI:
+    a – lustro Cyberbezpieczeństwa: kafelek na lewej krawędzi ramki (desktop) / na górnej linii ramki, a Cyber na dolnej (mobile), cyjan
+    d – jak a, ale w kolorze Cyberbezpieczeństwa (czerwony)
+    b – lewy dół, połączony linią z Aplikacjami custom, złoty
+    c – prawy górny róg ramki (kompaktowy), gradient „AI”
+  Mobile: dc_ms = przesunięcie kart pod wstawionym AI, dc_mfs = przesunięcie paska integracji, dc_mh = wysokość płótna.
+{% endcomment %}
+{% assign dc = page.diagram_concept %}
+{% assign dc_keys = "consulting,ai" | split: "," %}
+{% assign dc_ms = 0 %}{% assign dc_mfs = 0 %}{% assign dc_mh = 1210 %}{% assign dc_mcyber = 181 %}
+{% if dc == "a" or dc == "d" %}
+  {% if dc == "d" %}{% assign dc_tone = "red" %}{% else %}{% assign dc_tone = "cyan" %}{% endif %}{% assign dc_ai = "--x: 8; --y: 564; --w: 246; --h: 92;" %}{% assign dc_tip = "--tx: 214; --ty: 500;" %}
+  {% comment %} mobile: AI na górnej linii ramki, Cyberbezpieczeństwo na dolnej {% endcomment %}
+  {% assign dc_mai = "--mx: 54; --my: 181; --mw: 272; --mh: 92;" %}{% assign dc_mcyber = 970 %}{% assign dc_mfs = 86 %}
+{% elsif dc == "b" %}
+  {% assign dc_tone = "gold" %}{% assign dc_ai = "--x: 40; --y: 572; --w: 250; --h: 88;" %}{% assign dc_tip = "--tx: 250; --ty: 500;" %}
+  {% assign dc_mai = "--mx: 52; --my: 970; --mw: 274; --mh: 88;" %}{% assign dc_mfs = 109 %}
+{% elsif dc == "c" %}
+  {% assign dc_tone = "spectrum" %}{% assign dc_ai = "--x: 750; --y: 140; --w: 246; --h: 72;" %}{% assign dc_tip = "--tx: 310; --ty: 130;" %}
+  {% assign dc_mai = "--mx: 54; --my: 294; --mw: 272; --mh: 74;" %}{% assign dc_ms = 95 %}{% assign dc_mfs = 95 %}
+{% endif %}
+{% assign dc_mh = dc_mh | plus: dc_mfs %}
+<section id="{% if page.lang == 'pl' %}jak-to-dziala{% else %}how-it-works{% endif %}" class="stats-how-it-works scheme-gold"{% if page.diagram_lab and page.diagram_lab != "0" %} data-diagram-lab="{{ page.diagram_lab }}"{% endif %}{% if dc %} data-diagram-concept="{{ dc }}"{% endif %}>
   <div class="scheme-section__inner container">
     <div class="scheme-desktop">
     <div class="header-card-partners">
@@ -18,6 +43,16 @@
           {{site.data[page.lang].projects.item17}}
         </div>
 
+        {% if dc %}
+        <div class="scheme-header-box__actions">
+        <button class="scheme-finance scheme-finance--consulting" type="button" data-tooltip="consulting">
+          <span class="scheme-finance__icon"><img loading="lazy" decoding="async" src="/images/icons/lightbulb.svg" alt="" aria-hidden="true"></span>
+          <span>
+            <strong>{{site.data[page.lang].projects.item86}}</strong>
+            <small>{{site.data[page.lang].projects.item87}}</small>
+          </span>
+        </button>
+        {% endif %}
         <button class="scheme-finance" type="button" data-tooltip="finance">
           <span class="scheme-finance__icon"><img loading="lazy" decoding="async" src="/images/icons/hand-coins.png" alt="" aria-hidden="true"></span>
           <span>
@@ -25,12 +60,32 @@
             <small>{{site.data[page.lang].projects.item19}}</small>
           </span>
         </button>
+        {% if dc %}</div>{% endif %}
       </div>
       
       <svg class="scheme-lines" viewBox="0 0 1024 768" aria-hidden="true" focusable="false">
         <!-- mała linia pomiędzy WMS / AMS i TMS -->
         
         <!-- Cyberbezpieczeństwo / obszar całego diagramu -->
+        {% if dc == "a" or dc == "d" %}
+        <!-- koncepcja A i D: lewa krawędź ramki 20 px do środka, żeby AI wystawało za nią jak Cyber po prawej (lustro) -->
+        <path class="scheme-frame scheme-frame--security"
+              fill="none"
+              stroke="rgba(255, 130, 130, 0.55)"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M48 145
+                H956
+                C968 145 976 153 976 165
+                V670
+                C976 682 968 690 956 690
+                H48
+                C36 690 28 682 28 670
+                V165
+                C28 153 36 145 48 145
+                Z" />
+        {% else %}
         <path class="scheme-frame scheme-frame--security"
               fill="none"
               stroke="rgba(255, 130, 130, 0.55)"
@@ -47,7 +102,8 @@
                 V165
                 C8 153 16 145 28 145
                 Z" />
-        
+        {% endif %}
+
         <path class="scheme-line scheme-line--blue"
               d="M485 211 H525" />
 
@@ -62,22 +118,22 @@
         <path class="scheme-line scheme-line--blue"
               d="M505 485 V512" />
 
-        <!-- lewa zaokrąglona gałąź do custom -->
+        <!-- lewa zaokrąglona gałąź do custom (ERP, custom i pętla na wspólnej osi x 505, jak linia z WMS/TMS) -->
         <path class="scheme-line scheme-line--violet"
-      d="M405 560
-         H390
-         C378 560 370 552 370 540
+      d="M388 560
+         H375
+         C363 560 355 552 355 540
          V528
-         C370 516 378 512 390 512
+         C355 516 363 512 375 512
          H505" />
 
 <!-- prawa gałąź: wychodzi z boku boxa -->
 <path class="scheme-line scheme-line--violet"
-      d="M640 560
-         H655
-         C667 560 675 552 675 540
+      d="M622 560
+         H635
+         C647 560 655 552 655 540
          V528
-         C675 516 667 512 655 512
+         C655 516 647 512 635 512
          H505" />
 
         <!-- Leady / CRM -> ERP -->
@@ -85,11 +141,22 @@
               d="M170 370 V435" />
 
         <path class="scheme-line scheme-line--magenta"
-              d="M260 475 H325 C350 475 350 420 380 420" />
+              d="M260 475 H315 C340 475 340 420 370 420" />
 
-        <!-- TMS -> SPRZĘT -->
+        <!-- TMS -> SPRZĘT (koncepcja C: krótki łącznik niżej, górny prawy róg zajmuje AI) -->
+        {% if dc == "c" %}
+        <path class="scheme-line scheme-line--orange"
+              d="M710 238 H745" />
+        {% else %}
         <path class="scheme-line scheme-line--orange"
               d="M710 210 H835 C865 210 870 225 870 255" />
+        {% endif %}
+
+        {% if dc == "b" %}
+        <!-- koncepcja B: AI -> APLIKACJE CUSTOM -->
+        <path class="scheme-line scheme-line--gold"
+              d="M290 616 H385" />
+        {% endif %}
 
         <!-- ERP -> SPRZĘT -->
         <path class="scheme-line scheme-line--orange"
@@ -101,15 +168,15 @@
                 C614 340 606 352 606 368
                 V386
                 C606 392 611 395 618 395
-                H650" />
+                H636" />
 
         <!-- ERP -> MES -->
         <path class="scheme-line scheme-line--green"
-              d="M745 355 H700 C670 355 680 405 650 405" />
+              d="M745 355 H700 C670 355 680 405 650 405 H640" />
 
         <!-- ERP -> PIM -->
         <path class="scheme-line scheme-line--green"
-              d="M745 475 H700 C670 475 680 430 650 430" />
+              d="M745 475 H700 C670 475 680 430 650 430 H640" />
 
         <!-- pionowe połączenia po prawej -->
         <path class="scheme-line scheme-line--orange"
@@ -155,6 +222,23 @@
       </span>
     </button>
 
+    {% if dc %}
+    <button class="scheme-node scheme-node--ai scheme-node--ai-{{ dc_tone }}{% if dc == 'c' %} scheme-node--compact{% endif %}"
+            type="button"
+            style="{{ dc_ai }}"
+            data-tooltip="ai">
+      <span class="scheme-node__title">
+        <span class="scheme-node__icon">
+          <img loading="lazy" decoding="async" src="/images/icons/sparkles.svg" alt="" aria-hidden="true">
+        </span>
+        {{site.data[page.lang].projects.item88}}
+      </span>
+      <span class="scheme-node__text">
+        {{site.data[page.lang].projects.item89}}
+      </span>
+    </button>
+    {% endif %}
+
       <button class="scheme-node scheme-node--wms scheme-node--blue"
               type="button"
               style="--x: 300; --y: 170; --w: 185; --h: 82;" data-tooltip="wms">
@@ -177,7 +261,7 @@
 
       <button class="scheme-node scheme-node--erp scheme-node--neutral"
               type="button"
-              style="--x: 380; --y: 365; --w: 270; --h: 115;" data-tooltip="erp">
+              style="--x: 370; --y: 365; --w: 270; --h: 115;" data-tooltip="erp">
         <span class="scheme-node__title">
           <span class="scheme-node__icon"><img loading="lazy" decoding="async" src="/images/icons/server.png" alt="" aria-hidden="true"></span>
           ERP
@@ -191,7 +275,7 @@
 
       <button class="scheme-node scheme-node--custom scheme-node--violet"
               type="button"
-              style="--x: 402; --y: 535; --w: 240; --h: 95;" data-tooltip="custom">
+              style="--x: 385; --y: 535; --w: 240; --h: 95;" data-tooltip="custom">
         <span class="scheme-node__title">
           <span class="scheme-node__icon"><img loading="lazy" decoding="async" src="/images/icons/folder-code.png" alt="" aria-hidden="true"></span>
           {{site.data[page.lang].projects.item27}}
@@ -295,9 +379,13 @@
         </div>
 
         {% for tooltip in tooltips %}
+          {% if dc_keys contains tooltip.key %}{% unless dc %}{% continue %}{% endunless %}{% endif %}
+          {% assign tip_placement = tooltip.placement %}
+          {% if tooltip.key == 'ai' and dc == 'c' %}{% assign tip_placement = "below" %}{% endif %}
           <div class="scheme-tooltip scheme-tooltip--{{ tooltip.color }}"
-               data-scheme-tooltip="{{ tooltip.key }}"
-               style="--tx: {{ tooltip.x }}; --ty: {{ tooltip.y }};">
+               data-scheme-tooltip="{{ tooltip.key }}"{% if tip_placement %}
+               data-placement="{{ tip_placement }}"{% endif %}
+               style="{% if tooltip.key == 'ai' and dc_tip %}{{ dc_tip }}{% else %}--tx: {{ tooltip.x }}; --ty: {{ tooltip.y }};{% endif %}">
             <div class="scheme-tooltip__header">
               <span class="scheme-tooltip__icon"><img loading="lazy" decoding="async" src="{{ tooltip.icon }}" alt=""></span>
 
@@ -343,9 +431,10 @@
     </p>
   </div>
 
-  <div class="scheme-mobile-diagram">
+  <div class="scheme-mobile-diagram"{% if dc %} style="--mobile-canvas-h: {{ dc_mh }};"{% endif %}>
 
-    <svg class="scheme-mobile-diagram__lines" viewBox="0 0 382 1210" aria-hidden="true" focusable="false">
+    <svg class="scheme-mobile-diagram__lines" viewBox="0 0 382 {{ dc_mh }}" aria-hidden="true" focusable="false">
+      {% if dc_ms != 0 %}<g transform="translate(0 {{ dc_ms }})">{% endif %}
       <!-- blue -->
       <line x1="206" y1="459" x2="190" y2="459" class="scheme-mobile-line scheme-mobile-line--blue" />
       <line x1="190" y1="470" x2="190" y2="752" class="scheme-mobile-line scheme-mobile-line--blue" />
@@ -369,10 +458,28 @@
             class="scheme-mobile-line scheme-mobile-line--orange" />
       <line x1="326" y1="458" x2="339" y2="458" class="scheme-mobile-line scheme-mobile-line--orange" />
       <line x1="326" y1="587" x2="340" y2="587" class="scheme-mobile-line scheme-mobile-line--orange" />
+      {% if dc_ms != 0 %}</g>{% endif %}
+
+      {% if dc == "b" %}
+      <!-- koncepcja B: APLIKACJE CUSTOM -> AI -->
+      <line x1="190" y1="949" x2="190" y2="970" class="scheme-mobile-line scheme-mobile-line--gold" />
+      {% endif %}
 
       <!-- red outer frame -->
+      {% if dc == "a" or dc == "d" %}
+      <!-- koncepcja A i D: dół ramki otwarty pod kafelkiem AI (lustro Cyberbezpieczeństwa u góry) -->
+      <path d="M54 219.5H41.5C33.768 219.5 27.5 225.768 27.5 233.5V1010C27.5 1017.732 33.768 1024 41.5 1024H54M326 1024H338.5C346.232 1024 352.5 1017.732 352.5 1010V233.5C352.5 225.768 346.232 219.5 338.5 219.5H326"
+            class="scheme-mobile-line scheme-mobile-line--red" />
+      {% elsif dc == "b" %}
+      <path d="M54 219.5H41.5C33.768 219.5 27.5 225.768 27.5 233.5V1065.5C27.5 1073.232 33.768 1079.5 41.5 1079.5H338.5C346.232 1079.5 352.5 1073.232 352.5 1065.5V233.5C352.5 225.768 346.232 219.5 338.5 219.5H326"
+            class="scheme-mobile-line scheme-mobile-line--red" />
+      {% elsif dc == "c" %}
+      <path d="M54 219.5H41.5C33.768 219.5 27.5 225.768 27.5 233.5V1051.5C27.5 1059.232 33.768 1065.5 41.5 1065.5H338.5C346.232 1065.5 352.5 1059.232 352.5 1051.5V233.5C352.5 225.768 346.232 219.5 338.5 219.5H326"
+            class="scheme-mobile-line scheme-mobile-line--red" />
+      {% else %}
       <path d="M54 219.5H41.5C33.768 219.5 27.5 225.768 27.5 233.5V956.5C27.5 964.232 33.768 970.5 41.5 970.5H338.5C346.232 970.5 352.5 964.232 352.5 956.5V233.5C352.5 225.768 346.232 219.5 338.5 219.5H326"
             class="scheme-mobile-line scheme-mobile-line--red" />
+      {% endif %}
     </svg>
 
     <div class="scheme-mobile-bar scheme-mobile-bar--header"
@@ -382,6 +489,19 @@
         {{site.data[page.lang].projects.item52}}
       </p>
 
+      {% if dc %}
+      <div class="scheme-mobile-bar__actions">
+      <button class="scheme-mobile-finance scheme-mobile-finance--consulting" type="button" data-mobile-tooltip-trigger="consulting">
+        <span class="scheme-mobile-finance__left">
+          <span class="scheme-mobile-finance__icon">
+            <img loading="lazy" decoding="async" src="{{ '/images/icons/lightbulb.svg' | relative_url }}" alt="" aria-hidden="true">
+          </span>
+          <strong>{{site.data[page.lang].projects.item90}}</strong>
+        </span>
+
+        <span class="scheme-mobile-finance__right">{{site.data[page.lang].projects.item91}}</span>
+      </button>
+      {% endif %}
       <button class="scheme-mobile-finance" type="button" data-mobile-tooltip-trigger="finance">
         <span class="scheme-mobile-finance__left">
           <span class="scheme-mobile-finance__icon">
@@ -392,11 +512,12 @@
 
         <span class="scheme-mobile-finance__right">{{site.data[page.lang].projects.item54}}</span>
       </button>
+      {% if dc %}</div>{% endif %}
     </div>
 
     <button class="scheme-mobile-node scheme-mobile-node--cyber"
             type="button"
-            style="--mx: 54; --my: 181; --mw: 272; --mh: 92;"
+            style="--mx: 54; --my: {{ dc_mcyber }}; --mw: 272; --mh: 92;"
             data-mobile-tooltip-trigger="security">
       <span class="scheme-mobile-node__head">
         <span class="scheme-mobile-node__icon">
@@ -407,9 +528,24 @@
       <span class="scheme-mobile-node__text">{{site.data[page.lang].projects.item56}}</span>
     </button>
 
+    {% if dc %}
+    <button class="scheme-mobile-node scheme-mobile-node--ai scheme-mobile-node--ai-{{ dc_tone }}"
+            type="button"
+            style="{{ dc_mai }}"
+            data-mobile-tooltip-trigger="ai">
+      <span class="scheme-mobile-node__head">
+        <span class="scheme-mobile-node__icon">
+          <img loading="lazy" decoding="async" src="{{ '/images/icons/sparkles.svg' | relative_url }}" alt="" aria-hidden="true">
+        </span>
+        <strong>{{site.data[page.lang].projects.item92}}</strong>
+      </span>
+      <span class="scheme-mobile-node__text">{{site.data[page.lang].projects.item93}}</span>
+    </button>
+    {% endif %}
+
     <button class="scheme-mobile-node scheme-mobile-node--green"
             type="button"
-            style="--mx: 54; --my: 294; --mw: 120; --mh: 88;"
+            style="--mx: 54; --my: {{ 294 | plus: dc_ms }}; --mw: 120; --mh: 88;"
             data-mobile-tooltip-trigger="pim">
       <span class="scheme-mobile-node__head">
         <span class="scheme-mobile-node__icon">
@@ -422,7 +558,7 @@
 
     <button class="scheme-mobile-node scheme-mobile-node--orange"
             type="button"
-            style="--mx: 206; --my: 294; --mw: 120; --mh: 88;"
+            style="--mx: 206; --my: {{ 294 | plus: dc_ms }}; --mw: 120; --mh: 88;"
             data-mobile-tooltip-trigger="hardware">
       <span class="scheme-mobile-node__head">
         <span class="scheme-mobile-node__icon">
@@ -435,7 +571,7 @@
 
     <button class="scheme-mobile-node scheme-mobile-node--magenta"
             type="button"
-            style="--mx: 54; --my: 403; --mw: 120; --mh: 110;"
+            style="--mx: 54; --my: {{ 403 | plus: dc_ms }}; --mw: 120; --mh: 110;"
             data-mobile-tooltip-trigger="shops">
       <span class="scheme-mobile-node__head">
         <span class="scheme-mobile-node__icon">
@@ -448,7 +584,7 @@
 
     <button class="scheme-mobile-node scheme-mobile-node--blue"
             type="button"
-            style="--mx: 206; --my: 403; --mw: 120; --mh: 110;"
+            style="--mx: 206; --my: {{ 403 | plus: dc_ms }}; --mw: 120; --mh: 110;"
             data-mobile-tooltip-trigger="tms">
       <span class="scheme-mobile-node__head">
         <span class="scheme-mobile-node__icon">
@@ -461,7 +597,7 @@
 
     <button class="scheme-mobile-node scheme-mobile-node--magenta"
             type="button"
-            style="--mx: 54; --my: 534; --mw: 120; --mh: 88;"
+            style="--mx: 54; --my: {{ 534 | plus: dc_ms }}; --mw: 120; --mh: 88;"
             data-mobile-tooltip-trigger="leads">
       <span class="scheme-mobile-node__head">
         <span class="scheme-mobile-node__icon">
@@ -474,7 +610,7 @@
 
     <button class="scheme-mobile-node scheme-mobile-node--green"
             type="button"
-            style="--mx: 206; --my: 534; --mw: 120; --mh: 88;"
+            style="--mx: 206; --my: {{ 534 | plus: dc_ms }}; --mw: 120; --mh: 88;"
             data-mobile-tooltip-trigger="mes">
       <span class="scheme-mobile-node__head">
         <span class="scheme-mobile-node__icon">
@@ -487,7 +623,7 @@
 
     <button class="scheme-mobile-node scheme-mobile-node--magenta"
             type="button"
-            style="--mx: 54; --my: 643; --mw: 120; --mh: 88;"
+            style="--mx: 54; --my: {{ 643 | plus: dc_ms }}; --mw: 120; --mh: 88;"
             data-mobile-tooltip-trigger="crm">
       <span class="scheme-mobile-node__head">
         <span class="scheme-mobile-node__icon">
@@ -500,7 +636,7 @@
 
     <button class="scheme-mobile-node scheme-mobile-node--blue"
             type="button"
-            style="--mx: 206; --my: 643; --mw: 120; --mh: 88;"
+            style="--mx: 206; --my: {{ 643 | plus: dc_ms }}; --mw: 120; --mh: 88;"
             data-mobile-tooltip-trigger="wms">
       <span class="scheme-mobile-node__head">
         <span class="scheme-mobile-node__icon">
@@ -513,7 +649,7 @@
 
     <button class="scheme-mobile-node scheme-mobile-node--neutral"
             type="button"
-            style="--mx: 52; --my: 752; --mw: 274; --mh: 88;"
+            style="--mx: 52; --my: {{ 752 | plus: dc_ms }}; --mw: 274; --mh: 88;"
             data-mobile-tooltip-trigger="erp">
       <span class="scheme-mobile-node__head">
         <span class="scheme-mobile-node__icon">
@@ -526,7 +662,7 @@
 
     <button class="scheme-mobile-node scheme-mobile-node--indigo"
             type="button"
-            style="--mx: 52; --my: 861; --mw: 274; --mh: 88;"
+            style="--mx: 52; --my: {{ 861 | plus: dc_ms }}; --mw: 274; --mh: 88;"
             data-mobile-tooltip-trigger="custom">
       <span class="scheme-mobile-node__head">
         <span class="scheme-mobile-node__icon">
@@ -538,7 +674,7 @@
     </button>
 
     <div class="scheme-mobile-bar scheme-mobile-bar--footer"
-         style="--mx: 28; --my: 997; --mw: 325; --mh: 188;">
+         style="--mx: 28; --my: {{ 997 | plus: dc_mfs }}; --mw: 325; --mh: 188;">
       <div class="scheme-mobile-integrations__title">
         <span class="scheme-mobile-integrations__icon">
           <img loading="lazy" decoding="async" src="{{ '/images/icons/infinity.png' | relative_url }}" alt="" aria-hidden="true">
@@ -580,6 +716,7 @@
 <div class="scheme-mobile-tooltip-backdrop" data-mobile-tooltip-backdrop></div>
 
 {% for tooltip in tooltips %}
+  {% if dc_keys contains tooltip.key %}{% unless dc %}{% continue %}{% endunless %}{% endif %}
   <div class="scheme-mobile-tooltip scheme-mobile-tooltip--{{ tooltip.color }}"
        data-mobile-tooltip="{{ tooltip.key }}"
        aria-hidden="true">

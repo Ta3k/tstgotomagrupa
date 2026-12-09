@@ -343,8 +343,14 @@ function initializeCommon() {
       requestAnimationFrame(startStories);
     }
   }
+  /* Sekwencja „krok po kroku” na diagramie „Jak to działa?” (pin + zbliżenia na Finansowanie i Sklepy).
+     Wyłączona od 2026-12-08 na wszystkich stronach (klienci nie rozumieli mechanizmu): diagram jest statyczny,
+     dymki po najechaniu (desktop) i stuknięciu (mobile), tak jak przy prefers-reduced-motion.
+     Ponowne włączenie: true. */
+  const SCHEME_STORY_ENABLED = false;
   const initializeStoryNow = setup => {
-    if (document.querySelector(".stats-how-it-works")) {
+    // diagram lab (/diagram-lab/a|b|c/): prezentację diagramu przejmuje skrypt wariantu labu
+    if (document.querySelector(".stats-how-it-works:not([data-diagram-lab])")) {
       storySetups.push(setup);
     }
   };
@@ -550,7 +556,7 @@ function initializeCommon() {
       gsap.set(eyebrow, { autoAlpha: 0, y: 12 });
       gsap.set(progress, { scaleX: 0 });
 
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (!SCHEME_STORY_ENABLED || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         section.dataset.scrollStoryCompleted = "true";
         section.classList.add("scheme-scroll-story-complete");
         document.dispatchEvent(new CustomEvent("scheme:desktop-interactive", {
@@ -729,6 +735,11 @@ function initializeCommon() {
     mobileStoryMedia.add(
       "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
       () => {
+        // sekwencja wyłączona: zostaje statyczny diagram (fitMobileDiagram) z arkuszami po stuknięciu
+        if (!SCHEME_STORY_ENABLED) {
+          return;
+        }
+
         const section = document.querySelector(".stats-how-it-works");
         const mobile = section?.querySelector(".scheme-mobile");
         const diagram = mobile?.querySelector(".scheme-mobile-diagram");
@@ -814,16 +825,18 @@ function initializeCommon() {
         gsap.registerPlugin(ScrollTrigger);
         ScrollTrigger.config({ ignoreMobileResize: true });
 
+        // wysokość płótna z CSS (--mobile-canvas-h): domyślnie 1210, koncepcje diagramu mogą ją zwiększyć
+        const canvasH = parseFloat(getComputedStyle(diagram).getPropertyValue("--mobile-canvas-h")) || 1210;
         const svgNamespace = "http://www.w3.org/2000/svg";
         const routeSvg = document.createElementNS(svgNamespace, "svg");
         routeSvg.setAttribute("class", "scheme-mobile-story-route");
-        routeSvg.setAttribute("viewBox", "0 0 382 1210");
+        routeSvg.setAttribute("viewBox", `0 0 382 ${canvasH}`);
         routeSvg.setAttribute("aria-hidden", "true");
         diagram.appendChild(routeSvg);
 
         const diagramRect = diagram.getBoundingClientRect();
         const coordinateScaleX = 382 / diagramRect.width;
-        const coordinateScaleY = 1210 / diagramRect.height;
+        const coordinateScaleY = canvasH / diagramRect.height;
         const centers = steps.map(({ node }) => {
           const nodeRect = node.getBoundingClientRect();
           return {
@@ -865,11 +878,11 @@ function initializeCommon() {
           const bottomInset = isTablet ? 24 : 16;
           const fullScale = Math.min(
             (stageRect.width - 30) / 382,
-            (visibleHeight - topInset - bottomInset) / 1210,
+            (visibleHeight - topInset - bottomInset) / canvasH,
             .78
           );
           const zoomScale = Math.min(Math.max(fullScale * 1.75, 1.05), 1.25);
-          const fullHeight = 1210 * fullScale;
+          const fullHeight = canvasH * fullScale;
 
           return {
             stageRect,
@@ -1098,7 +1111,7 @@ function initializeCommon() {
       tooltips.forEach(tooltip => tooltip.classList.remove("is-active"));
     }
 
-    function positionTooltip(tooltip) {
+    function positionTooltip(tooltip, node) {
       const container = diagram.closest(".scheme-story") || storySection;
 
       if (!container) {
@@ -1106,6 +1119,18 @@ function initializeCommon() {
       }
 
       const containerRect = container.getBoundingClientRect();
+
+      // data-placement="below" (YAML: placement: below): dymek tuż pod kafelkiem, wyrównany do jego prawej
+      // krawędzi; dla przycisków w nagłówku i kafelków przy górnej krawędzi, żeby kursor nie gubił dymka
+      if (tooltip.dataset.placement === "below" && node) {
+        const nodeRect = node.getBoundingClientRect();
+        const belowLeft = Math.max(8, nodeRect.right - containerRect.left - tooltip.offsetWidth);
+        const belowTop = nodeRect.bottom - containerRect.top + 6;
+        tooltip.style.setProperty("--scheme-tooltip-x", `${Math.round(belowLeft)}px`);
+        tooltip.style.setProperty("--scheme-tooltip-y", `${Math.round(belowTop)}px`);
+        return;
+      }
+
       const diagramRect = diagram.getBoundingClientRect();
       const tooltipStyle = getComputedStyle(tooltip);
       const canvasWidth = parseFloat(getComputedStyle(diagram).getPropertyValue("--canvas-w")) || 1024;
@@ -1137,7 +1162,7 @@ function initializeCommon() {
       }
 
       if (tooltip) {
-        positionTooltip(tooltip);
+        positionTooltip(tooltip, node);
         tooltip.classList.add("is-active");
         activeKey = key;
       }
@@ -1181,7 +1206,7 @@ function initializeCommon() {
         const tooltip = tooltipScope.querySelector(`[data-scheme-tooltip="${activeKey}"]`);
 
         if (node && tooltip) {
-          positionTooltip(tooltip);
+          positionTooltip(tooltip, node);
         }
       }
     });

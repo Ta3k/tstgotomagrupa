@@ -1633,7 +1633,7 @@ canvas {
       top: 0;
       left: 0;
       width: 382px;
-      height: 1210px;
+      height: calc(var(--mobile-canvas-h, 1210) * 1px);
       margin: 0;
       overflow: visible;
       transform-origin: 0 0;
@@ -1729,7 +1729,7 @@ canvas {
 
   position: relative;
   width: min(100%, 382px);
-  aspect-ratio: 382 / 1210;
+  aspect-ratio: var(--mobile-canvas-w) / var(--mobile-canvas-h);
   margin: 0 auto;
 
   background: #000;
