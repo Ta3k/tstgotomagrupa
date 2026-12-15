@@ -102,13 +102,13 @@ item85: 'Together with our partners, we cover the IT areas that support your com
 # "How it works" diagram: Consulting and implementation + AI tiles (concept pages /en/concept-ai/ only for now).
 # Placeholder copy to be replaced. 86-89 desktop, 90-93 mobile (same as the other tiles).
 item86: 'Consulting and implementation'
-item87: 'Check options >'
-item88: 'AI'
-item89: 'Private AI, AI agents, automation and data analysis.'
+item87: 'Check options ›'
+item88: 'AI in business'
+item89: 'Agents and assistants supporting the office and sales.'
 item90: 'Consulting and implementation'
 item91: 'Check options ›'
-item92: 'AI'
-item93: 'Private AI, AI agents, automation and data analysis.'
+item92: 'AI in business'
+item93: 'Agents and assistants supporting the office and sales.'
 
 
 solutions:
@@ -281,7 +281,7 @@ tooltips:
       y: 150
       icon: "/images/icons/shopping-bag.svg"
       title: "E-commerce stores"
-      description: "Sales platforms."
+      description: "Sales platforms and digital services for B2B and B2C e-commerce."
       partners_label: "Area partners:"
       partners:
         - name: "Codarius"
@@ -351,9 +351,9 @@ tooltips:
       color: ai
       x: 300
       y: 470
-      icon: "/images/icons/sparkles.svg"
-      title: "AI"
-      description: "Private AI, AI agents, automation and data analysis."
+      icon: "/images/icons/bot.svg"
+      title: "AI in business"
+      description: "Agents and assistants supporting the office and sales. Local language models (LLM), company knowledge bases (RAG)."
       partners_label: "Area partners:"
       partners:
         - name: "GOTOMA GENERAL"
@@ -380,7 +380,7 @@ tooltips:
       x: 280
       y: 45
       icon: "/images/icons/hand-coins.png"
-      title: "Financing"
+      title: "Investment financing"
       description: "Financing implementations and technology purchases."
       partners_label: "Area partners:"
       partners:
