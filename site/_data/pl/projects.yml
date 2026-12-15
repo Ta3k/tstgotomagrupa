@@ -98,13 +98,13 @@ item85: 'Wraz z partnerami zaopatrujemy obszary IT wspomagające twoją firmę.'
 # Diagram „Jak to działa?”: kafelki Doradztwo i wdrożenia oraz AI (na razie tylko strony koncepcji /koncepcja-ai/).
 # Teksty to placeholdery do podmiany. 86-89 desktop, 90-93 mobile (jak przy pozostałych kafelkach).
 item86: 'Doradztwo i wdrożenia'
-item87: 'Sprawdź możliwości >'
-item88: 'AI'
-item89: 'Private AI, agenci AI, automatyzacja i analiza danych.'
+item87: 'Sprawdź możliwości ›'
+item88: 'AI w biznesie'
+item89: 'Agenci i asystenci wspierający biuro oraz sprzedaż.'
 item90: 'Doradztwo i wdrożenia'
 item91: 'Sprawdź możliwości ›'
-item92: 'AI'
-item93: 'Private AI, agenci AI, automatyzacja i analiza danych.'
+item92: 'AI w biznesie'
+item93: 'Agenci i asystenci wspierający biuro oraz sprzedaż.'
 
 
 solutions:
@@ -277,7 +277,7 @@ tooltips:
       y: 150
       icon: "/images/icons/shopping-bag.svg"
       title: "Sklepy internetowe"
-      description: "Platformy sprzedażowe."
+      description: "Platformy sprzedażowe i usługi cyfrowe dla e-commerce B2B i B2C."
       partners_label: "Partnerzy obszaru:"
       partners:
         - name: "Codarius"
@@ -347,9 +347,9 @@ tooltips:
       color: ai
       x: 300
       y: 470
-      icon: "/images/icons/sparkles.svg"
-      title: "AI"
-      description: "Private AI, agenci AI, automatyzacja i analiza danych."
+      icon: "/images/icons/bot.svg"
+      title: "AI w biznesie"
+      description: "Agenci i asystenci wspierający biuro oraz sprzedaż. Lokalne modele językowe (LLM), firmowe bazy wiedzy (RAG)."
       partners_label: "Partnerzy obszaru:"
       partners:
         - name: "GOTOMA GENERAL"
@@ -376,7 +376,7 @@ tooltips:
       x: 280
       y: 45
       icon: "/images/icons/hand-coins.png"
-      title: "Finansowanie"
+      title: "Finansowanie inwestycji"
       description: "Finansowanie wdrożeń i zakupów technologii."
       partners_label: "Partnerzy obszaru:"
       partners:
