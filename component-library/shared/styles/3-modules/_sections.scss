@@ -1411,7 +1411,9 @@ canvas {
 
   .scheme-scroll-story .scheme-story__visual {
     position: absolute;
-    top: clamp(112px, 15vh, 150px);
+    // min. 16 px pod dołem nagłówka (--scheme-head-h ustawia common.js), inaczej w oknach niższych
+    // niż ~900 px ramka wchodziła na opis
+    top: max(clamp(112px, 15vh, 150px), calc(clamp(24px, 4vh, 48px) + var(--scheme-head-h, 0px) + 16px));
     bottom: 5vh;
     left: 0;
     z-index: 2;
