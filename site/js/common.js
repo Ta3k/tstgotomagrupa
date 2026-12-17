@@ -458,6 +458,13 @@ function initializeCommon() {
       gsap.registerPlugin(ScrollTrigger);
       ScrollTrigger.config({ ignoreMobileResize: true });
 
+      // panel diagramu zaczyna się pod faktycznym dołem nagłówka (CSS: --scheme-head-h), żeby złota ramka
+      // nie wchodziła na opis w niższych oknach
+      const syncHeaderHeight = () => {
+        section.style.setProperty("--scheme-head-h", `${Math.ceil(header.offsetHeight)}px`);
+      };
+      syncHeaderHeight();
+
       const svgNamespace = "http://www.w3.org/2000/svg";
       const routeSvg = document.createElementNS(svgNamespace, "svg");
       routeSvg.setAttribute("class", "scheme-story-route");
@@ -504,6 +511,7 @@ function initializeCommon() {
         const fullScale = Math.min(
           (storyRect.width - 16) / 1024,
           (window.innerHeight - 180) / 768,
+          (visualRect.height - 16) / 768,
           .98
         );
         const zoomScale = Math.min(Math.max(fullScale * 1.62, 1.08), 1.55);
@@ -563,7 +571,22 @@ function initializeCommon() {
           detail: { diagram }
         }));
 
+        // po zmianie rozmiaru okna: nowa wysokość nagłówka, skala i położenie diagramu
+        let refitFrame = 0;
+        const refitObserver = "ResizeObserver" in window ? new ResizeObserver(() => {
+          cancelAnimationFrame(refitFrame);
+          refitFrame = requestAnimationFrame(() => {
+            syncHeaderHeight();
+            gsap.set(diagram, { x: getFull("x"), y: getFull("y"), scale: getFull("scale") });
+          });
+        }) : null;
+        refitObserver?.observe(header);
+        refitObserver?.observe(story);
+
         return () => {
+          refitObserver?.disconnect();
+          cancelAnimationFrame(refitFrame);
+          section.style.removeProperty("--scheme-head-h");
           section.classList.remove("scheme-scroll-story", "scheme-scroll-story-complete");
           routeSvg.remove();
           gsap.set([visual, eyebrow, progress], { clearProps: "all" });
